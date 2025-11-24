@@ -95,20 +95,4 @@ impl Config {
     pub fn check_1hz(&self) -> bool {
         self.check_1hz
     }
-
-    // For future use if required
-    #[allow(dead_code)]
-    pub fn set_max_connections(&mut self, value: usize) {
-        self.max_connections = value;
-    }
-
-    #[allow(dead_code)]
-    pub fn set_check_nicu(&mut self, value: bool) {
-        self.check_nicu = value;
-    }
-
-    #[allow(dead_code)]
-    pub fn set_check_1hz(&mut self, value: bool) {
-        self.check_1hz = value;
-    }
 }
