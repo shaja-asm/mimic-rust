@@ -42,6 +42,8 @@ impl PhysioNetClient {
     }
 
     pub async fn download_file(&self, url: &str, dest: &std::path::Path) -> Result<()> {
+        println!("[DL] Starting download: {}", url);
+
         let resp = self
             .client
             .get(url)
@@ -51,6 +53,7 @@ impl PhysioNetClient {
             .with_context(|| format!("request failed: {}", url))?;
 
         if !resp.status().is_success() {
+            println!("[DL] FAILED (HTTP {}) for {}", resp.status(), url);
             anyhow::bail!("HTTP {} for {}", resp.status(), url);
         }
 
@@ -68,14 +71,8 @@ impl PhysioNetClient {
         }
         async_file.flush().await?;
 
-        Ok(())
-    }
-    
-    pub fn username(&self) -> &str {
-        &self.username
-    }
+        println!("[DL] Finished download: {} -> {:?}", url, dest);
 
-    pub fn password(&self) -> &str {
-        &self.password
+        Ok(())
     }
 }

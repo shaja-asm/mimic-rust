@@ -9,7 +9,7 @@ pub struct SubjectIndex {
 
 impl SubjectIndex {
     pub fn from_records_file(path: &str) -> Result<Self> {
-        // This will auto-download the file if it's missing.
+        // download the file if it's missing.
         let subjects = read_records(path)?;
 
         let mut record_to_subject = HashMap::new();

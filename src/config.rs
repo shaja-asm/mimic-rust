@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result};
 use dotenvy::dotenv;
 use std::env;
 
@@ -18,7 +18,7 @@ impl Config {
         let cwd = std::env::current_dir()?;
         println!("Current working directory: {}", cwd.display());
 
-        // Make .env OPTIONAL: warn instead of failing hard.
+        // Fallback if .env not available
         match dotenv() {
             Ok(path) => {
                 println!(".env loaded from: {}", path.display());
@@ -46,7 +46,7 @@ impl Config {
             .and_then(|s| s.parse::<usize>().ok())
             .unwrap_or(20);
 
-        // Configurable NICU / 1Hz checks (default true if not set or invalid)
+        // Configurable NICU & 1Hz checks. Default to true if not set
         let check_nicu = env::var("CHECK_NICU")
             .ok()
             .and_then(|s| s.parse::<bool>().ok())
@@ -68,7 +68,6 @@ impl Config {
         })
     }
 
-    // Getters
     pub fn records_file(&self) -> &str {
         &self.records_file
     }
@@ -97,7 +96,7 @@ impl Config {
         self.check_1hz
     }
 
-    // Example setters (you get your "private with getters/setters" style)
+    // For future use if required
     #[allow(dead_code)]
     pub fn set_max_connections(&mut self, value: usize) {
         self.max_connections = value;

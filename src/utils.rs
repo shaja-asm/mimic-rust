@@ -5,10 +5,9 @@ use std::fs;
 use std::path::Path;
 
 /// Remote location for fallback download
-const REMOTE_RECORDS_URL: &str =
-    "https://physionet.org/content/mimic3wdb-matched/1.0/RECORDS-numerics";
+const REMOTE_RECORDS_URL: &str = "https://physionet.org/content/mimic3wdb-matched/1.0/RECORDS-numerics";
 
-/// Ensure the RECORDS file exists locally; if not, download it.
+/// Ensure the RECORDS file is available.
 fn ensure_records_file(path: &str) -> Result<()> {
     let path_obj = Path::new(path);
 
@@ -51,7 +50,6 @@ fn ensure_records_file(path: &str) -> Result<()> {
 }
 
 /// Read RECORDS-numerics and group lines by subject key: "p09/p090012"
-/// If the file doesn't exist, it is downloaded first.
 pub fn read_records(path: &str) -> Result<HashMap<String, Vec<String>>> {
     ensure_records_file(path)?;
 

@@ -252,6 +252,8 @@ impl App {
         let client_dl = Arc::clone(&self.client);
         let max_conc = self.config.max_connections();
 
+        println!("[DL] Total files to download: {}", all_rel_paths.len());
+
         let download_stream = stream::iter(all_rel_paths.into_iter().map(|rel_path| {
             let client = Arc::clone(&client_dl);
             let out_dir = Arc::clone(&out_dir);
@@ -261,8 +263,11 @@ impl App {
                 let full_path = Path::new(&*out_dir).join(&rel_path);
 
                 if full_path.exists() {
+                    println!("[DL] Skipping existing file: {:?}", full_path);
                     return;
                 }
+
+                println!("[DL] Queueing: {} -> {:?}", url, full_path);
 
                 if let Some(parent) = full_path.parent() {
                     if let Err(e) = fs::create_dir_all(parent) {
@@ -280,6 +285,7 @@ impl App {
 
         download_stream.for_each(|_| futures::future::ready(())).await;
 
+        println!("[DL] Download phase completed.");
         Ok(())
     }
 }
