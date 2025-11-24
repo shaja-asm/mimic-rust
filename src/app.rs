@@ -33,11 +33,6 @@ impl App {
         })
     }
 
-    #[allow(dead_code)]
-    pub fn config(&self) -> &Config {
-        &self.config
-    }
-
     pub async fn run(&self) -> Result<()> {
         println!(
             "Found {} subjects",
